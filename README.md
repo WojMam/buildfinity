@@ -1,5 +1,13 @@
 # Buildfinity
 
+### Live demo
+
+The game is deployed with **GitHub Pages**. Play the current build here:
+
+**[https://wojmam.github.io/buildfinity/](https://wojmam.github.io/buildfinity/)**
+
+---
+
 **A minimal village strategy game that ships as static files** — no bundler, no framework, no backend. Grow a settlement on a 5×5 grid, survive the economy, ride random events, and walk away with your whole game in a single copy-paste save string.
 
 ---
