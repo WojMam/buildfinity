@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Buildfinity</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <div id="screen-menu" class="screen screen--menu is-active" aria-hidden="false">
+      <div class="menu-card">
+        <h1 class="logo">Buildfinity</h1>
+        <p class="tagline">Grow a village. Balance the harvest. Save your realm as a string.</p>
+        <nav class="menu-actions">
+          <button type="button" class="btn btn--primary" id="btn-new-game">New game</button>
+          <button type="button" class="btn btn--secondary" id="btn-open-load">Load game</button>
+          <button type="button" class="btn btn--ghost" id="btn-open-about">About</button>
+        </nav>
+      </div>
+    </div>
+
+    <div id="screen-game" class="screen screen--game" aria-hidden="true">
+      <header class="game-header">
+        <div class="game-header__top">
+          <button type="button" class="btn btn--small btn--secondary game-header__help" id="btn-help">Help</button>
+          <div class="game-header__actions">
+            <button type="button" class="btn btn--small btn--secondary" id="btn-save">Save</button>
+            <button type="button" class="btn btn--small btn--ghost" id="btn-to-menu">Menu</button>
+          </div>
+        </div>
+        <div class="game-title-block">
+          <div class="game-title">
+            <span class="game-title__name">Buildfinity</span>
+            <span class="game-title__tick" id="game-tick" aria-live="polite">Day 1</span>
+          </div>
+          <div class="time-controls" role="group" aria-label="Day speed">
+            <button type="button" class="btn btn--small time-btn" id="time-pause" aria-pressed="false" title="Pause the day counter">
+              <svg class="time-btn__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <line x1="5" y1="4" x2="5" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <line x1="11" y1="4" x2="11" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              Pause
+            </button>
+            <button type="button" class="btn btn--small time-btn is-time-active" id="time-normal" aria-pressed="true" title="One in-game day every real minute">
+              <svg class="time-btn__icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+                <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 3l6 5-6 5" />
+              </svg>
+              Normal
+            </button>
+            <button type="button" class="btn btn--small time-btn" id="time-fast" aria-pressed="false" title="One in-game day every 10 seconds">
+              <svg class="time-btn__icon time-btn__icon--double" viewBox="0 0 22 16" aria-hidden="true" focusable="false">
+                <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 3l5.5 5-5.5 5" />
+                <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3l5.5 5-5.5 5" />
+              </svg>
+              Fast
+            </button>
+            <button type="button" class="btn btn--small time-btn" id="time-ultra" aria-pressed="false" title="One in-game day every 2 seconds">
+              <svg class="time-btn__icon time-btn__icon--triple" viewBox="0 0 28 16" aria-hidden="true" focusable="false">
+                <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 3l5.5 5-5.5 5" />
+                <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M11 3l5.5 5-5.5 5" />
+                <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M18 3l5.5 5-5.5 5" />
+              </svg>
+              Ultra
+            </button>
+          </div>
+        </div>
+        <div class="resources" id="resources-bar" role="group" aria-label="Resources">
+          <div class="resource" data-resource="food">
+            <span class="resource__icon" aria-hidden="true">🌾</span>
+            <span class="resource__label">Food</span>
+            <span class="resource__value" id="res-food">0</span>
+          </div>
+          <div class="resource" data-resource="wood">
+            <span class="resource__icon" aria-hidden="true">🪵</span>
+            <span class="resource__label">Wood</span>
+            <span class="resource__value" id="res-wood">0</span>
+          </div>
+          <div class="resource" data-resource="stone">
+            <span class="resource__icon" aria-hidden="true">🪨</span>
+            <span class="resource__label">Stone</span>
+            <span class="resource__value" id="res-stone">0</span>
+          </div>
+          <div class="resource" data-resource="coins">
+            <span class="resource__icon" aria-hidden="true">🪙</span>
+            <span class="resource__label">Coins</span>
+            <span class="resource__value" id="res-coins">0</span>
+          </div>
+          <div class="resource" data-resource="pop">
+            <span class="resource__icon" aria-hidden="true">🏘</span>
+            <span class="resource__label">Pop</span>
+            <span class="resource__value" id="res-pop">0</span>
+            <span class="resource__cap" id="res-cap-wrap">/<span id="res-cap">5</span></span>
+          </div>
+        </div>
+        <div class="production-row" id="production-row" role="group" aria-label="Expected net change this in-game day">
+          <span class="production-row__title">Per day</span>
+          <div class="production-row__stats">
+            <div class="prod-stat">
+              <span class="prod-stat__icon" aria-hidden="true">🌾</span>
+              <span class="prod-stat__arrow" id="prod-food-arrow" aria-hidden="true"></span>
+              <span class="prod-stat__value" id="prod-food-val">—</span>
+            </div>
+            <div class="prod-stat">
+              <span class="prod-stat__icon" aria-hidden="true">🪵</span>
+              <span class="prod-stat__arrow" id="prod-wood-arrow" aria-hidden="true"></span>
+              <span class="prod-stat__value" id="prod-wood-val">—</span>
+            </div>
+            <div class="prod-stat">
+              <span class="prod-stat__icon" aria-hidden="true">🪨</span>
+              <span class="prod-stat__arrow" id="prod-stone-arrow" aria-hidden="true"></span>
+              <span class="prod-stat__value" id="prod-stone-val">—</span>
+            </div>
+            <div class="prod-stat">
+              <span class="prod-stat__icon" aria-hidden="true">🪙</span>
+              <span class="prod-stat__arrow" id="prod-coins-arrow" aria-hidden="true"></span>
+              <span class="prod-stat__value" id="prod-coins-val">—</span>
+            </div>
+            <div class="prod-stat">
+              <span class="prod-stat__icon" aria-hidden="true">🏘</span>
+              <span class="prod-stat__arrow" id="prod-pop-arrow" aria-hidden="true"></span>
+              <span class="prod-stat__value" id="prod-pop-val">—</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="game-body">
+        <div class="game-play">
+          <main class="village-wrap">
+            <div class="village-grid" id="village-grid" role="grid" aria-label="Village plots"></div>
+            <p class="toast" id="game-toast" role="status" aria-live="polite"></p>
+          </main>
+          <aside class="events-panel" id="events-panel" aria-labelledby="events-panel-title">
+            <h2 class="events-panel__title" id="events-panel-title">Events</h2>
+            <p class="events-panel__hint" id="events-panel-hint"></p>
+            <div class="events-panel__list" id="events-list"></div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="radial-overlay" class="radial-overlay" hidden>
+    <button type="button" class="radial-backdrop" id="radial-backdrop" tabindex="-1" aria-label="Close building menu"></button>
+    <div class="radial-anchor" id="radial-anchor" role="presentation">
+      <div class="radial-ring" id="radial-ring" role="menu" aria-label="Choose building"></div>
+      <button type="button" class="radial-close" id="radial-close" aria-label="Close">×</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden></div>
+
+  <div class="modal" id="modal-help" role="dialog" aria-labelledby="modal-help-title" aria-modal="true" hidden>
+    <div class="modal__inner modal__inner--help">
+      <h2 id="modal-help-title" class="modal__title">How to play</h2>
+      <div class="help-body">
+        <section class="help-section">
+          <h3 class="help-section__title">Basics</h3>
+          <ul class="help-list">
+            <li>Tap an <strong>empty plot</strong> to open the ring menu and choose what to build. Costs are shown on each option.</li>
+            <li>Tap a <strong>built plot</strong> to upgrade that building (pay the upgrade cost).</li>
+            <li>Each <strong>in-game day</strong>, buildings produce resources; <strong>population earns coins</strong>. Lumber and quarries <strong>consume food</strong> for workers. Every building costs <strong>coins in upkeep</strong>. If you cannot feed everyone that day, the settlement collapses.</li>
+            <li>Population grows slowly toward your <strong>capacity</strong> when everyone is fed (huts raise capacity).</li>
+          </ul>
+        </section>
+        <section class="help-section">
+          <h3 class="help-section__title">Time controls</h3>
+          <ul class="help-list">
+            <li><strong>Pause</strong> — days stop; you can still build.</li>
+            <li><strong>Normal</strong> — 1 day per minute.</li>
+            <li><strong>Fast</strong> — 1 day per 10 seconds.</li>
+            <li><strong>Ultra</strong> — 1 day per 2 seconds.</li>
+          </ul>
+        </section>
+        <section class="help-section">
+          <h3 class="help-section__title">Buildings</h3>
+          <p class="modal__text help-table-intro">First build uses the cost below. Upgrades scale roughly as base cost × next level × 0.85 per resource.</p>
+          <div class="help-table-wrap">
+            <table class="help-table">
+              <thead>
+                <tr>
+                  <th scope="col">Building</th>
+                  <th scope="col">Cost</th>
+                  <th scope="col">Effect</th>
+                </tr>
+              </thead>
+              <tbody id="help-buildings-body"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="help-section">
+          <h3 class="help-section__title">World events</h3>
+          <p class="modal__text">
+            Random events begin on <strong>day 15</strong>. The set refreshes every <strong>7 in-game days</strong>. For the first five of those periods you have
+            <strong>one</strong> event; after five more periods you have <strong>two</strong> at once, then three, and so on. Events modify production and sometimes food
+            eaten per person. Hover a card on desktop, or tap it on mobile, to read its full effect.
+          </p>
+        </section>
+        <section class="help-section">
+          <h3 class="help-section__title">Save &amp; load</h3>
+          <p class="modal__text">Use <strong>Save</strong> to copy a string. From the main menu, <strong>Load game</strong> pastes it back.</p>
+        </section>
+      </div>
+      <div class="modal__actions">
+        <button type="button" class="btn btn--primary" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-load" role="dialog" aria-labelledby="modal-load-title" aria-modal="true" hidden>
+    <div class="modal__inner">
+      <h2 id="modal-load-title" class="modal__title">Load game</h2>
+      <p class="modal__text">Paste your save string below.</p>
+      <textarea class="modal__textarea" id="load-paste" rows="4" placeholder="Paste save code…"></textarea>
+      <p class="modal__error" id="load-error" role="alert" hidden></p>
+      <div class="modal__actions">
+        <button type="button" class="btn btn--ghost" data-close-modal>Cancel</button>
+        <button type="button" class="btn btn--primary" id="btn-load-confirm">Load</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-about" role="dialog" aria-labelledby="modal-about-title" aria-modal="true" hidden>
+    <div class="modal__inner">
+      <h2 id="modal-about-title" class="modal__title">About</h2>
+      <p class="modal__text">
+        <strong>Buildfinity</strong> is a small village strategy game. Built with HTML, CSS, and JavaScript for static hosting (e.g. GitHub Pages).
+      </p>
+      <p class="modal__text">
+        <strong>Author:</strong> <span id="about-author-name">Wojciech Mamys</span><br />
+        <a href="https://github.com/WojMam" id="about-author-link" class="modal__link" rel="noopener noreferrer">https://github.com/WojMam</a>
+      </p>
+      <div class="modal__actions">
+        <button type="button" class="btn btn--primary" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-save" role="dialog" aria-labelledby="modal-save-title" aria-modal="true" hidden>
+    <div class="modal__inner">
+      <h2 id="modal-save-title" class="modal__title">Save game</h2>
+      <p class="modal__text">Copy this string to load your village later.</p>
+      <textarea class="modal__textarea modal__textarea--readonly" id="save-output" rows="5" readonly></textarea>
+      <div class="modal__actions">
+        <button type="button" class="btn btn--ghost" data-close-modal>Close</button>
+        <button type="button" class="btn btn--primary" id="btn-copy-save">Copy</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-game-over" role="dialog" aria-labelledby="modal-game-over-title" aria-modal="true" hidden>
+    <div class="modal__inner modal__inner--gameover">
+      <h2 id="modal-game-over-title" class="modal__title modal__title--gameover">Game over</h2>
+      <p class="modal__text">
+        There is no food left and your last villagers could not survive. The settlement is lost.
+      </p>
+      <div class="modal__actions modal__actions--stack">
+        <button type="button" class="btn btn--primary" id="btn-game-over-new">New game</button>
+        <button type="button" class="btn btn--secondary" id="btn-game-over-menu">Main menu</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-menu-confirm" role="dialog" aria-labelledby="modal-menu-confirm-title" aria-modal="true" hidden>
+    <div class="modal__inner">
+      <h2 id="modal-menu-confirm-title" class="modal__title">Return to menu?</h2>
+      <p class="modal__text">Unsaved progress stays only in your current tab until you copy a save string.</p>
+      <div class="modal__actions">
+        <button type="button" class="btn btn--ghost" data-close-modal>Cancel</button>
+        <button type="button" class="btn btn--primary" id="btn-menu-confirm">Go to menu</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/state.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
